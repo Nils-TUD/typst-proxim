@@ -391,7 +391,11 @@
   if type(name) != str {
     return false
   }
-  return not util.has-explicit-anchor-ref(name)
+
+  // Ports have the form `node.side.port`, optionally prefixed by group names.
+  let parts = name.split(".")
+  let is-port = parts.len() >= 3 and parts.at(-2) in ("n", "s", "e", "w")
+  return not is-port and not util.has-explicit-anchor-ref(name)
 }
 
 #let _resolve-axis-points(a, b, routing, shift) = {
@@ -674,7 +678,8 @@
 /// Note: When passing a named element as a coordinate (e.g., `"A"`), `edge`
 /// calculates the intersection with the element's border based on the
 /// chosen routing strategy, similar to `cetz.draw.line`. To use a specific
-/// anchor instead, use the `"A.anchor"` syntax.
+/// anchor instead, use `"A.anchor"` or a port reference such as `"A.e.out"`.
+/// Routing options such as `shift` still apply to the resolved coordinates.
 ///
 /// - `label` (`content` or `none`) -- Label to render alongside the edge.
 ///   Defaults to `none`.

@@ -104,6 +104,10 @@ The placed anchors are available under `{node-name}.{n|s|w|e}.{port-name}`.
 ### Edges
 
 `edge(..points, ..style)` draws a line between two coordinates or named node anchors.
+Named and numbered ports such as `"a.e.out"` and `"b.n.1"` also work with routed edges.
+The usual routing geometry still applies: `shift` offsets the route, and a
+horizontal or vertical route connects two ports exactly only if they are aligned
+and `shift` is zero.
 
 #### Straight edge
 
